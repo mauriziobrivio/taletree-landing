@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TaleTree — Personalized bedtime stories where your child is the hero</title>
+<meta name="description" content="TaleTree turns your child's name, favorite things and ideas into a calm, beautifully illustrated bedtime story — narrated aloud, ready in about a minute. Made for ages 2–7. Safe, gentle, no ads.">
+<meta property="og:title" content="TaleTree — Tonight, they're the hero">
+<meta property="og:description" content="Personalized, narrated bedtime stories for ages 2–7. Your first story is free.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#22323F; --ink-2:#33454F; --soft:#5E6E77; --faint:#8A968D;
+    --cream:#F4EEE1; --cream-2:#FBF7EF; --sage:#E7EEE4; --sage-2:#DCE7DA;
+    --card:#FFFFFF; --gold:#A77E2E; --gold-soft:#C9A24A; --line:rgba(34,50,63,.13);
+    --serif:'Fraunces',Georgia,'Times New Roman',serif; --sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+    --maxw:1120px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);color:var(--ink);background:var(--cream);line-height:1.65;-webkit-font-smoothing:antialiased}
+  .serif{font-family:var(--serif);font-weight:400;letter-spacing:-.012em}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+  .ey{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:500}
+  h1{font-family:var(--serif);font-weight:500;font-size:clamp(38px,6vw,68px);line-height:1.04;letter-spacing:-.02em}
+  h2{font-family:var(--serif);font-weight:500;font-size:clamp(27px,3.6vw,40px);line-height:1.12;letter-spacing:-.015em}
+  h3{font-family:var(--serif);font-weight:500;font-size:20px}
+  p{color:var(--soft);font-size:17px}
+  a{color:inherit;text-decoration:none}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--sans);font-weight:500;font-size:15px;border-radius:999px;padding:13px 24px;cursor:pointer;border:1.5px solid var(--ink);transition:.18s ease}
+  .pri{background:var(--ink);color:var(--cream)}
+  .pri:hover{background:#15222C}
+  .ghost{background:transparent;color:var(--ink)}
+  .ghost:hover{background:rgba(34,50,63,.06)}
+  section{padding:84px 0}
+  .nav{position:sticky;top:0;z-index:20;background:rgba(244,238,225,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
+  .nav-links{display:flex;align-items:center;gap:30px;font-size:14.5px;color:var(--soft)}
+  .nav-links a:hover{color:var(--ink)}
+  .grid{display:grid;gap:22px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px}
+  .ic{width:46px;height:46px;border-radius:13px;background:var(--sage);display:flex;align-items:center;justify-content:center}
+  .ic svg{width:22px;height:22px;stroke:var(--ink)}
+  .muted{color:var(--soft);font-size:15px}
+  .hero{padding:74px 0 70px}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:54px;align-items:center}
+  .cover{width:100%;max-width:330px;border-radius:22px;border:1px solid var(--line);display:block;margin:0 auto;box-shadow:0 1px 0 rgba(34,50,63,.04)}
+  .trust{display:flex;gap:26px;flex-wrap:wrap;color:var(--soft);font-size:14.5px;margin-top:22px}
+  .trust span{display:inline-flex;align-items:center;gap:8px}
+  .strip{background:var(--cream-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:30px 0}
+  .strip .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:center}
+  .strip .n{font-family:var(--serif);font-size:26px}
+  .steps{grid-template-columns:repeat(3,1fr)}
+  .feats{grid-template-columns:repeat(2,1fr)}
+  .feat{display:flex;gap:16px}
+  .feat h3{font-size:18px;margin-bottom:5px}
+  .sage{background:var(--sage)}
+  .reader{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+  .book{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card)}
+  .book .art{height:230px;background:#33514A}
+  .book .pg{padding:26px}
+  .book .pg .t{font-family:var(--serif);font-size:21px;line-height:1.5;color:var(--ink)}
+  .audio{display:flex;align-items:center;gap:12px;margin-top:20px}
+  .play{width:42px;height:42px;border-radius:50%;background:var(--ink);color:var(--cream);display:flex;align-items:center;justify-content:center}
+  .bar{flex:1;height:5px;border-radius:3px;background:var(--line);position:relative}
+  .bar i{position:absolute;left:0;top:0;height:5px;width:40%;border-radius:3px;background:var(--gold-soft)}
+  .price{grid-template-columns:repeat(3,1fr);align-items:stretch}
+  .tier{display:flex;flex-direction:column}
+  .tier .amt{font-family:var(--serif);font-size:38px;margin:8px 0 2px}
+  .tier ul{list-style:none;margin:16px 0 0;font-size:15px;color:var(--ink)}
+  .tier li{display:flex;gap:9px;align-items:flex-start;padding:7px 0}
+  .tier li svg{width:18px;height:18px;stroke:var(--gold);flex:none;margin-top:3px}
+  .featured{border:2px solid var(--ink);position:relative}
+  .tag{position:absolute;top:-13px;left:26px;background:var(--ink);color:var(--cream);font-size:12px;font-weight:500;padding:4px 13px;border-radius:999px}
+  .quote{max-width:760px;margin:0 auto;text-align:center}
+  .quote .q{font-family:var(--serif);font-size:clamp(24px,3.4vw,34px);line-height:1.3;color:var(--ink)}
+  .faq{max-width:760px;margin:0 auto}
+  .faq details{border-bottom:1px solid var(--line);padding:18px 0}
+  .faq summary{font-family:var(--serif);font-size:19px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq p{margin-top:10px}
+  .cta-band{background:var(--ink);color:var(--cream);text-align:center;border-radius:26px;padding:64px 28px;margin:0 28px}
+  .cta-band h2{color:var(--cream)}
+  .cta-band p{color:#C7D2CB}
+  footer{padding:46px 0;border-top:1px solid var(--line)}
+  footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--soft)}
+  @media(max-width:860px){
+    .hero-grid,.reader{grid-template-columns:1fr;gap:34px}
+    .feats,.steps,.price,.strip .wrap{grid-template-columns:1fr}
+    .nav-links a:not(.btn){display:none}
+    section{padding:60px 0}
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <span class="serif" style="font-size:23px">TaleTree</span>
+    <div class="nav-links">
+      <a href="#how">How it works</a>
+      <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#start" class="btn pri" style="padding:9px 18px">Start free</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="ey">Personalized bedtime stories</span>
+      <h1 style="margin:16px 0 0">Tonight, they're<br>the hero.</h1>
+      <p style="margin:22px 0 0;max-width:34ch;font-size:18px">Turn your child's name, favorite things and wildest ideas into a calm, beautifully illustrated story — narrated aloud, ready in about a minute.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:30px" id="start">
+        <a href="https://taletree-web.netlify.app/create" class="btn pri">Create your first story
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="https://taletree-web.netlify.app/create" class="btn ghost">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          See a sample
+        </a>
+      </div>
+      <div class="trust">
+        <span><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg> Ages 2–7</span>
+        <span><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg> Safe &amp; gentle</span>
+        <span><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M5 5l14 14"/></svg> No ads, ever</span>
+      </div>
+    </div>
+    <div>
+      <svg class="cover" viewBox="0 0 320 400" role="img" aria-label="Storybook cover: a calm night with a moon over rolling hills">
+        <rect width="320" height="400" rx="20" fill="#22323F"/>
+        <circle cx="236" cy="92" r="40" fill="#E7D6A6"/>
+        <circle cx="70" cy="60" r="2.6" fill="#E7D6A6"/><circle cx="110" cy="104" r="2" fill="#E7D6A6"/><circle cx="160" cy="54" r="2.3" fill="#E7D6A6"/><circle cx="50" cy="128" r="1.8" fill="#E7D6A6"/><circle cx="270" cy="160" r="1.8" fill="#E7D6A6"/>
+        <path d="M0 300 Q80 250 170 288 T320 280 V400 H0 Z" fill="#33514A"/>
+        <path d="M0 344 Q100 300 200 336 T320 330 V400 H0 Z" fill="#436A5C"/>
+        <text x="32" y="208" fill="#9DB0A6" font-family="Inter,system-ui" font-size="11" letter-spacing="2.5">A TALETREE STORY</text>
+        <text x="32" y="244" fill="#F4EEE1" font-family="Fraunces,Georgia,serif" font-size="30">The Moonlight</text>
+        <text x="32" y="280" fill="#F4EEE1" font-family="Fraunces,Georgia,serif" font-size="30">Dragon</text>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<div class="strip">
+  <div class="wrap">
+    <div><div class="n serif">~60 seconds</div><div class="muted">from idea to finished story</div></div>
+    <div><div class="n serif">Read &amp; heard</div><div class="muted">narrated in their world</div></div>
+    <div><div class="n serif">Tuned to 2–7</div><div class="muted">age-appropriate language</div></div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap quote">
+    <span class="ey">The bedtime problem</span>
+    <p class="q" style="margin-top:18px">"Again? The same book — for the 47th time."</p>
+    <p style="margin-top:18px">Kids crave the comfort of the familiar. TaleTree keeps that comfort and ends the monotony: a new story every night, starring the one character they never get tired of — themselves.</p>
+  </div>
+</section>
+
+<section id="how" class="sage">
+  <div class="wrap">
+    <span class="ey">How it works</span>
+    <h2 style="margin:10px 0 36px">Three taps to a story they'll ask for again</h2>
+    <div class="grid steps">
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></div>
+        <h3 style="margin:14px 0 6px">Tell us about them</h3>
+        <p class="muted">Their name, age and a few favorite things. Save them once as a character.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 19l14-14M14 5l5 5M9 4l1 2-2 1 2 1-1 2"/></svg></div>
+        <h3 style="margin:14px 0 6px">Pick an idea</h3>
+        <p class="muted">Type a prompt, speak it aloud, or tap "surprise me" and let TaleTree dream one up.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h6v16H6a2 2 0 0 0-2 2zM20 5a2 2 0 0 0-2-2h-6v16h6a2 2 0 0 1 2 2z"/></svg></div>
+        <h3 style="margin:14px 0 6px">Read together</h3>
+        <p class="muted">Beautiful pages, gentle art and narration — on the couch or under the covers.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <span class="ey">Why parents stay</span>
+    <h2 style="margin:10px 0 36px">Calm by design, magical by default</h2>
+    <div class="grid feats">
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 3l2.5 5 5.5.8-4 3.9 1 5.5-5-2.7-5 2.7 1-5.5-4-3.9 5.5-.8z"/></svg></div>
+        <div><h3>Your child stars in it</h3><p class="muted">Save a character once — their look, age and favorites — and they return across every new adventure, drawn consistently.</p></div>
+      </div>
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div>
+        <div><h3>Gentle narration</h3><p class="muted">Warm, natural read-aloud voices for hands-free, lights-low bedtimes when your own voice is worn out.</p></div>
+      </div>
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 6H14a4 4 0 0 1 4 4v5M9 9l-3 3 3 3"/></svg></div>
+        <div><h3>Choose-your-path adventures</h3><p class="muted">Branching stories let them steer what happens next — a small, safe taste of agency before sleep.</p></div>
+      </div>
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <div><h3>Safe &amp; age-tuned</h3><p class="muted">No scary turns, no ads, no data games. Vocabulary and themes are matched to your child's age.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sage">
+  <div class="wrap reader">
+    <div>
+      <span class="ey">The reader</span>
+      <h2 style="margin:10px 0 14px">A storybook, not a web page</h2>
+      <p>Full-bleed illustrations, one calm page at a time, with narration that follows along and a tap to turn. Designed to be read in the dark — warm contrast, no glare, nothing to distract.</p>
+    </div>
+    <div class="book">
+      <div class="art">
+        <svg viewBox="0 0 400 230" width="100%" height="230" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="400" height="230" fill="#33514A"/>
+          <circle cx="320" cy="62" r="30" fill="#E7D6A6"/>
+          <circle cx="90" cy="50" r="2.4" fill="#E7D6A6"/><circle cx="150" cy="80" r="1.8" fill="#E7D6A6"/>
+          <path d="M0 170 Q110 120 220 158 T400 150 V230 H0Z" fill="#436A5C"/>
+        </svg>
+      </div>
+      <div class="pg">
+        <p class="t">"Under the soft moonlight, Mila tiptoed toward the glow at the edge of the meadow, where something small and kind was waiting…"</p>
+        <div class="audio">
+          <span class="play"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+          <span class="bar"><i></i></span>
+          <span class="muted" style="font-size:13px">1 / 8</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <div style="text-align:center;margin-bottom:36px">
+      <span class="ey">Pricing</span>
+      <h2 style="margin:10px 0 4px">Start free. Upgrade when bedtime needs it.</h2>
+      <p class="muted">Illustrative tiers — adjust to your economics.</p>
+    </div>
+    <div class="grid price">
+      <div class="card tier">
+        <h3>Free</h3>
+        <div class="amt">$0</div>
+        <p class="muted">For trying it out</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l5 5 9-11"/></svg>5 stories a month</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l5 5 9-11"/></svg>Standard illustrations</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l5 5 9-11"/></svg>Read in-app</li>
+        </ul>
+        <a href="https://taletree-web.netlify.app/create" class="btn ghost" style="margin-top:22px;justify-content:center">Start free</a>
+      </div>
+      <div class="card tier featured">
+        <span class="tag">Most popular</span>
+        <h3>Premium</h3>
+        <div class="amt">$7.99<span style="font-size:15px;color:var(--soft)">/mo</span></div>
+        <p class="muted">For nightly readers</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l5 5 9-11"/></svg>Unlimited stories</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l5 5 9-11"/></svg>Audio narration</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l5 5 9-11"/></svg>Saved characters</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l5 5 9-11"/></svg>Offline reading</li>
+        </ul>
+        <a href="https://taletree-web.netlify.app/create" class="btn pri" style="margin-top:22px;justify-content:center">Choose Premium</a>
+      </div>
+      <div class="card tier">
+        <h3>Family</h3>
+        <div class="amt">$14.99<span style="font-size:15px;color:var(--soft)">/mo</span></div>
+        <p class="muted">For the whole house</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l5 5 9-11"/></svg>Up to 4 child profiles</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l5 5 9-11"/></svg>Long branching adventures</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l5 5 9-11"/></svg>Priority illustrations</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l5 5 9-11"/></svg>Printable keepsake book</li>
+        </ul>
+        <a href="https://taletree-web.netlify.app/create" class="btn ghost" style="margin-top:22px;justify-content:center">Choose Family</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sage">
+  <div class="wrap faq">
+    <h2 style="text-align:center;margin-bottom:30px">Questions parents ask</h2>
+    <details open><summary>Is it safe for young children?<span style="color:var(--gold)">+</span></summary><p>Every story is generated within strict, age-tuned guardrails: no violence, no frightening turns, warm and reassuring endings. There are no ads and no third-party tracking.</p></details>
+    <details><summary>Can my child appear in the stories?<span style="color:var(--gold)">+</span></summary><p>Yes. Save them as a character once — name, age, look and favorite things — and they'll star in every story, illustrated consistently from night to night.</p></details>
+    <details><summary>Do the stories have narration?<span style="color:var(--gold)">+</span></summary><p>On Premium and Family, every story can be read aloud in a warm, natural voice — ideal for hands-free bedtimes.</p></details>
+    <details><summary>What ages is TaleTree for?<span style="color:var(--gold)">+</span></summary><p>It's tuned for ages 2–7 today, with language and themes that adapt to the age you choose for each child.</p></details>
+  </div>
+</section>
+
+<section style="padding-bottom:84px">
+  <div class="cta-band">
+    <h2>Bedtime, reimagined.</h2>
+    <p style="margin:12px 0 26px;font-size:18px">Your first story is free. No card required.</p>
+    <a href="https://taletree-web.netlify.app/create" class="btn" style="background:var(--cream);color:var(--ink);border-color:var(--cream)">Create your first story
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="serif" style="font-size:19px;color:var(--ink)">TaleTree</span>
+    <span>Privacy · Terms · Support · Public stories</span>
+    <span>© 2026 TaleTree</span>
+  </div>
+</footer>
+
+</body>
+</html>
